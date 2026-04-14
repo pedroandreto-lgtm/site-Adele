@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Adele - Site inspirado na rainha do soul. Elegância, emoção e voz que toca a alma.">
+    <title>ADELE • A Voz que Move o Mundo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Roboto:wght@300;400&amp;display=swap');
+
+        :root {
+            --gold: #d4af77;
+            --burgundy: #5c2a2a;
+            --deep-black: #0a0a0a;
+            --text-light: #f5e8d3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--deep-black);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 2px;
+            color: var(--gold);
+        }
+
+        /* NAVEGAÇÃO */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(212, 175, 119, 0.6);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 300;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--gold);
+            transition: width 0.4s ease;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 2rem;
+            color: var(--gold);
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(rgba(10, 10, 10, 0.75), rgba(10, 10, 10, 0.85)),
+                        url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Adele_for_Vogue_in_2021_%28cropped%29.jpg/1920px-Adele_for_Vogue_in_2021_%28cropped%29.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(212, 175, 119, 0.15) 0%, transparent 70%);
+            animation: glow 8s ease infinite;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 7rem;
+            line-height: 1;
+            margin-bottom: 20px;
+            text-shadow: 0 0 60px rgba(212, 175, 119, 0.8);
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 1.8s ease;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--burgundy);
+            color: white;
+            padding: 18px 48px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border: 3px solid var(--gold);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(92, 42, 42, 0.5);
+        }
+
+        .hero-btn:hover {
+            transform: scale(1.08);
+            background: var(--gold);
+            color: var(--deep-black);
+            box-shadow: 0 20px 40px rgba(212, 175, 119, 0.4);
+        }
+
+        /* SEÇÕES */
+        section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 40px;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            width: 120px;
+            height: 4px;
+            background: var(--gold);
+            display: block;
+            margin: 20px auto 0;
+            border-radius: 4px;
+        }
+
+        /* SOBRE */
+        .sobre {
+            background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .sobre-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+        }
+
+        .sobre-text p {
+            margin-bottom: 24px;
+        }
+
+        .sobre-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            transition: transform 0.6s ease;
+        }
+
+        .sobre-image:hover {
+            transform: scale(1.04);
+        }
+
+        .sobre-image img {
+            width: 100%;
+            display: block;
+            transition: filter 0.4s;
+        }
+
+        /* DISCOS */
+        .discos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .disco-card {
+            background: #111;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .disco-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 30px 60px rgba(212, 175, 119, 0.3);
+        }
+
+        .disco-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .disco-info {
+            padding: 24px;
+            text-align: center;
+        }
+
+        .disco-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+
+        .disco-info p {
+            color: #aaa;
+            font-size: 1rem;
+        }
+
+        /* MÚSICAS */
+        .musicas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .musica-card {
+            background: #141414;
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .musica-card:hover {
+            background: #222;
+            transform: scale(1.03);
+        }
+
+        .musica-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            opacity: 0.3;
+            width: 60px;
+        }
+
+        .musica-info {
+            flex: 1;
+        }
+
+        .musica-info h4 {
+            font-size: 1.4rem;
+        }
+
+        .musica-info small {
+            color: #aaa;
+        }
+
+        .play-btn {
+            width: 54px;
+            height: 54px;
+            background: var(--gold);
+            color: #0a0a0a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            transition: all 0.3s;
+        }
+
+        .musica-card:hover .play-btn {
+            transform: rotate(360deg);
+            background: #fff;
+        }
+
+        /* PLAYER FLUTUANTE */
+        .player {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 10, 0.98);
+            width: 480px;
+            max-width: 90%;
+            border-radius: 60px;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 10px 40px rgba(212, 175, 119, 0.4);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 9999;
+        }
+
+        .player.active {
+            bottom: 30px;
+        }
+
+        .player-track {
+            flex: 1;
+        }
+
+        .player-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .progress-container {
+            height: 6px;
+            background: #333;
+            border-radius: 10px;
+            margin: 8px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--gold), #f5e8d3);
+            transition: width 0.1s linear;
+        }
+
+        /* RODAPÉ */
+        footer {
+            background: #000;
+            padding: 80px 40px 40px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .socials a {
+            color: var(--gold);
+            font-size: 2rem;
+            transition: all 0.3s;
+        }
+
+        .socials a:hover {
+            transform: translateY(-6px) scale(1.2);
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 4.5rem;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #0a0a0a;
+                padding: 30px;
+                gap: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hamburger {
+                display: block;
+            }
+            .sobre {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            section {
+                padding: 80px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGAÇÃO -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">ADELE</div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#discos">Discografia</a></li>
+                <li><a href="#musicas">Músicas</a></li>
+                <li><a href="#tour">Turnê</a></li>
+            </ul>
+            
+            <div class="hamburger" id="hamburger">☰</div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="hero" class="hero">
+        <div class="hero-content">
+            <h1>ADELE</h1>
+            <p>A voz que emociona o mundo. A alma que canta o amor, a dor e a esperança.</p>
+            <a href="#musicas" class="hero-btn">
+                <span>OUÇA AGORA</span>
+                <span style="font-size: 2rem;">♪</span>
+            </a>
+            <p style="margin-top: 60px; font-size: 1.1rem; opacity: 0.7;">
+                17× GRAMMY • Mais de 120 milhões de álbuns vendidos
+            </p>
+        </div>
+        
+        <!-- Partículas douradas sutis -->
+        <canvas id="particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.3;"></canvas>
+    </header>
+
+    <!-- SOBRE ADELE -->
+    <section id="sobre" class="sobre">
+        <div class="sobre-text">
+            <h2 class="section-title" style="text-align: left; margin-bottom: 40px;">A Rainha do Soul</h2>
+            <p>Adele Laurie Blue Adkins nasceu em 5 de maio de 1988, em Londres. Com uma voz poderosa e única, ela se tornou uma das maiores artistas da história da música.</p>
+            <p>Sua carreira explodiu com o álbum <strong>21</strong>, que quebrou recordes mundiais com hits como “Rolling in the Deep” e “Someone Like You”. Seus álbuns 25 e 30 continuam a emocionar milhões de pessoas com letras profundas e melodias inesquecíveis.</p>
+            <p>Com 17 prêmios Grammy e uma legião de fãs apaixonados, Adele representa emoção pura, autenticidade e força. Sua música não é só ouvida — é sentida.</p>
+            
+            <div style="margin-top: 40px;">
+                <a href="#" onclick="playRandomSong()" style="color: var(--gold); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 8px;">
+                    <span>✦</span> DESCUBRA MAIS SOBRE ELA
+                </a>
+            </div>
+        </div>
+        
+        <div class="sobre-image">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Adele_2016.jpg/1200px-Adele_2016.jpg" alt="Adele sorrindo elegantemente">
+        </div>
+    </section>
+
+    <!-- DISCOGRAFIA -->
+    <section id="discos">
+        <h2 class="section-title">Discografia</h2>
+        <div class="discos-grid">
+            <!-- Álbum 19 -->
+            <div class="disco-card">
+                <img src="https://upload.wikimedia.org/wikipedia/en/1/1b/Adele_-_19.png" alt="Álbum 19">
+                <div class="disco-info">
+                    <h3>19</h3>
+                    <p>2008 • 4× Platina</p>
+                </div>
+            </div>
+            <!-- Álbum 21 -->
+            <div class="disco-card">
+                <img src="https://upload.wikimedia.org/wikipedia/en/c/cf/Adele_-_21.png" alt="Álbum 21">
+                <div class="disco-info">
+                    <h3>21</h3>
+                    <p>2011 • Diamante • 31 milhões de cópias</p>
+                </div>
+            </div>
+            <!-- Álbum 25 -->
+            <div class="disco-card">
+                <img src="https://upload.wikimedia.org/wikipedia/en/7/7e/Adele_-_25.png" alt="Álbum 25">
+                <div class="disco-info">
+                    <h3>25</h3>
+                    <p>2015 • 20 milhões de cópias</p>
+                </div>
+            </div>
+            <!-- Álbum 30 -->
+            <div class="disco-card">
+                <img src="https://upload.wikimedia.org/wikipedia/en/7/7e/Adele_-_30.png" alt="Álbum 30">
+                <div class="disco-info">
+                    <h3>30</h3>
+                    <p>2021 • #1 em 30 países</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÚSICAS POPULARES -->
+    <section id="musicas" style="background: linear-gradient(180deg, #111 0%, #0a0a0a 100%);">
+        <h2 class="section-title">Músicas que Marcaram Época</h2>
+        <div class="musicas-grid">
+            <div class="musica-card" onclick="playSong(0)">
+                <div class="musica-number">01</div>
+                <div class="musica-info">
+                    <h4>Easy On Me</h4>
+                    <small>30 • 2021</small>
+                </div>
+                <div class="play-btn">▶</div>
+            </div>
+            
+            <div class="musica-card" onclick="playSong(1)">
+                <div class="musica-number">02</div>
+                <div class="musica-info">
+                    <h4>Hello</h4>
+                    <small>25 • 2015</small>
+                </div>
+                <div class="play-btn">▶</div>
+            </div>
+            
+            <div class="musica-card" onclick="playSong(2)">
+                <div class="musica-number">03</div>
+                <div class="musica-info">
+                    <h4>Rolling in the Deep</h4>
+                    <small>21 • 2011</small>
+                </div>
+                <div class="play-btn">▶</div>
+            </div>
+            
+            <div class="musica-card" onclick="playSong(3)">
+                <div class="musica-number">04</div>
+                <div class="musica-info">
+                    <h4>Someone Like You</h4>
+                    <small>21 • 2011</small>
+                </div>
+                <div class="play-btn">▶</div>
+            </div>
+            
+            <div class="musica-card" onclick="playSong(4)">
+                <div class="musica-number">05</div>
+                <div class="musica-info">
+                    <h4>Make You Feel My Love</h4>
+                    <small>19 • 2008</small>
+                </div>
+                <div class="play-btn">▶</div>
+            </div>
+            
+            <div class="musica-card" onclick="playSong(5)">
+                <div class="musica-number">06</div>
+                <div class="musica-info">
+                    <h4>Chasing Pavements</h4>
+                    <small>19 • 2008</small>
+                </div>
+                <div class="play-btn">▶</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TURNE / EXPERIÊNCIA -->
+    <section id="tour" style="text-align: center;">
+        <h2 class="section-title">Próxima Turnê</h2>
+        <p style="font-size: 1.6rem; max-width: 700px; margin: 0 auto 60px; opacity: 0.9;">
+            A “Weekends with Adele” em Las Vegas foi histórica.<br>
+            Em breve ela retorna aos palcos do mundo. Fique por dentro.
+        </p>
+        
+        <div style="background: #111; max-width: 700px; margin: 0 auto; padding: 60px 40px; border-radius: 30px; box-shadow: 0 20px 50px rgba(212, 175, 119, 0.15);">
+            <h3 style="color: var(--gold); font-size: 2.2rem; margin-bottom: 20px;">2026 • World Tour</h3>
+            <p style="font-size: 1.4rem; margin-bottom: 30px;">Datas em breve. Se inscreva para ser o primeiro a saber.</p>
+            
+            <button onclick="fakeSubscribe()" style="background: var(--gold); color: #0a0a0a; border: none; padding: 18px 60px; font-size: 1.3rem; border-radius: 50px; cursor: pointer; transition: 0.3s;">
+                QUERO SER NOTIFICADO
+            </button>
+        </div>
+    </section>
+
+    <!-- PLAYER FLUTUANTE -->
+    <div class="player" id="player">
+        <div style="width: 48px; height: 48px; background: var(--burgundy); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem;">♪</div>
+        
+        <div class="player-track">
+            <div class="player-title" id="playerTitle">Easy On Me • Adele</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+        
+        <button onclick="togglePlay()" id="playPauseBtn" style="background: none; border: none; font-size: 2rem; color: var(--gold); cursor: pointer;">⏸️</button>
+        
+        <button onclick="closePlayer()" style="background: none; border: none; font-size: 1.8rem; color: #888; cursor: pointer;">✕</button>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo" style="font-size: 2.8rem; margin-bottom: 20px;">ADELE</div>
+            <p style="opacity: 0.6; max-width: 500px; margin: 0 auto 40px;">
+                Este site foi criado com ❤️ como uma homenagem à maior voz da nossa geração.<br>
+                Feito com HTML, CSS e um toque de alma.
+            </p>
+            
+            <div class="socials">
+                <a href="https://www.instagram.com/adele/" target="_blank">📸</a>
+                <a href="https://twitter.com/adele" target="_blank">𝕏</a>
+                <a href="https://www.youtube.com/@Adele" target="_blank">▶️</a>
+                <a href="https://open.spotify.com/artist/4dpARuH88GR8kF8A2m6Q5m" target="_blank">🎵</a>
+            </div>
+            
+            <p style="font-size: 0.9rem; opacity: 0.4;">© 2026 • Homenagem de fã • Pedro & Grok</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.style.padding = '12px 40px';
+                navbar.style.background = 'rgba(10, 10, 10, 0.98)';
+            } else {
+                navbar.style.padding = '20px 40px';
+            }
+        });
+        
+        // Partículas douradas no hero
+        function createParticles() {
+            const canvas = document.getElementById('particles');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const particlesArray = [];
+            
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 4 + 1;
+                    this.speedX = Math.random() * 0.8 - 0.4;
+                    this.speedY = Math.random() * -1.5 - 0.5;
+                    this.opacity = Math.random();
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.opacity -= 0.008;
+                    if (this.opacity <= 0) {
+                        this.x = Math.random() * canvas.width;
+                        this.y = canvas.height;
+                        this.opacity = 1;
+                    }
+                }
+                draw() {
+                    ctx.fillStyle = `rgba(212, 175, 119, ${this.opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            function init() {
+                for (let i = 0; i < 120; i++) {
+                    particlesArray.push(new Particle());
+                }
+            }
+            
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update();
+                    particlesArray[i].draw();
+                }
+                requestAnimationFrame(animate);
+            }
+            
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+            
+            init();
+            animate();
+        }
+        
+        // Player de música (simulado)
+        let isPlaying = false;
+        let currentSongIndex = 0;
+        
+        const songs = [
+            { title: "Easy On Me", artist: "Adele • 30" },
+            { title: "Hello", artist: "Adele • 25" },
+            { title: "Rolling in the Deep", artist: "Adele • 21" },
+            { title: "Someone Like You", artist: "Adele • 21" },
+            { title: "Make You Feel My Love", artist: "Adele • 19" },
+            { title: "Chasing Pavements", artist: "Adele • 19" }
+        ];
+        
+        function playSong(index) {
+            currentSongIndex = index;
+            const player = document.getElementById('player');
+            const titleEl = document.getElementById('playerTitle');
+            
+            titleEl.textContent = `${songs[index].title} • ${songs[index].artist}`;
+            player.classList.add('active');
+            
+            isPlaying = true;
+            document.getElementById('playPauseBtn').innerHTML = '⏸️';
+            
+            // Animação da barra de progresso
+            startProgressBar();
+        }
+        
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            const btn = document.getElementById('playPauseBtn');
+            btn.innerHTML = isPlaying ? '⏸️' : '▶️';
+            
+            if (isPlaying) startProgressBar();
+        }
+        
+        function startProgressBar() {
+            let progress = 0;
+            const progressBar = document.getElementById('progressBar');
+            
+            const interval = setInterval(() => {
+                if (!isPlaying) {
+                    clearInterval(interval);
+                    return;
+                }
+                progress += 1.8;
+                progressBar.style.width = `${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    // Próxima música automaticamente
+                    currentSongIndex = (currentSongIndex + 1) % songs.length;
+                    const titleEl = document.getElementById('playerTitle');
+                    titleEl.textContent = `${songs[currentSongIndex].title} • ${songs[currentSongIndex].artist}`;
+                    progress = 0;
+                    startProgressBar();
+                }
+            }, 80);
+        }
+        
+        function closePlayer() {
+            const player = document.getElementById('player');
+            player.classList.remove('active');
+            isPlaying = false;
+        }
+        
+        // Toque aleatório
+        function playRandomSong() {
+            const random = Math.floor(Math.random() * songs.length);
+            playSong(random);
+        }
+        
+        // Botão de inscrição falsa (efeito bonito)
+        function fakeSubscribe() {
+            const btn = event.target;
+            const originalText = btn.textContent;
+            
+            btn.style.transition = 'all 0.4s';
+            btn.textContent = '✅ INSCRITO COM SUCESSO!';
+            btn.style.background = '#d4af77';
+            
+            setTimeout(() => {
+                alert('🎟️ Obrigado! Você será o primeiro a saber quando a turnê for anunciada. Adele agradece sua paixão ❤️');
+                btn.textContent = originalText;
+                btn.style.background = '';
+            }, 2800);
+        }
+        
+        // Inicialização
+        window.onload = () => {
+            createParticles();
+            
+            // Console easter egg
+            console.log('%c❤️ Bem-vindo ao site da Adele. Feito com alma por Grok para você, Pedro.', 'color: #d4af77; font-size: 12px; font-family: Playfair Display');
+            
+            console.log('Site pronto. Aproveite a experiência tão elegante e emocional quanto a voz dela.');
+        };
+    </script>
+</body>
+</html>
